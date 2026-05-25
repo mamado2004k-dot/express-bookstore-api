@@ -75,8 +75,10 @@ app.get('/api/ordenes', (req, res) => {
     res.status(200).json(ordenes);
 });
 
-app.listen(PORT, () => {
-    console.log(`Servicio de Órdenes ejecutándose en http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servicio de Órdenes ejecutándose en http://localhost:${PORT}`);
+    });
+}
 
 module.exports = app;

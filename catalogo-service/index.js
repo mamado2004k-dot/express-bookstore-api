@@ -43,8 +43,10 @@ app.patch('/api/libros/:id/stock', (req, res) => {
     res.status(200).json({ mensaje: "Stock actualizado", nuevoStock: libro.stock });
 });
 
-app.listen(PORT, () => {
-    console.log(`Servicio de Catálogo ejecutándose en http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servicio de Catálogo ejecutándose en http://localhost:${PORT}`);
+    });
+}
 
-module.exports = app; // Para pruebas y Vercel
+module.exports = app;
